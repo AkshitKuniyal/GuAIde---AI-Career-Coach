@@ -66,11 +66,7 @@ export function AuthWrapper({ children }) {
     return <Navigate to="/onboarding" replace />
   }
 
-  // If user has profile and tries to go to onboarding, redirect to dashboard? 
-  // Maybe optional, but good for UX.
-  if (user && hasProfile === true && location.pathname === '/onboarding') {
-    return <Navigate to="/dashboard" replace />
-  }
+  // Don't block onboarding or welcome pages - let the components handle their own navigation
 
   return children
 }

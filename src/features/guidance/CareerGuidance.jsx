@@ -186,6 +186,11 @@ export default function CareerGuidance() {
             </div>
         </div>
       )}
+      
+      {/* Bottom Navigation */}
+      <div className="mt-16 pt-8 border-t border-white/10 flex justify-center">
+        <BackToDashboard />
+      </div>
     </div>
   )
 }

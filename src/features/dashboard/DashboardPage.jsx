@@ -95,8 +95,15 @@ export default function Dashboard() {
 
 Based on their current performance, suggest ONE specific action they should take TODAY to improve. Be direct and motivating. Return ONLY the suggestion text (1 sentence, max 150 chars).`
 
-                const result = await AiService.model.generateContent(briefingPrompt)
-                const aiText = result.response.text().trim().replace(/^["']|["']$/g, '')
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${import.meta.env.VITE_GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: briefingPrompt }] }]
+                    })
+                })
+                const data = await response.json()
+                const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim().replace(/^["']|["']$/g, '') || 'Keep pushing forward and stay consistent!'
                 setAiInsight(aiText)
             } catch (e) {
                 console.error("AI briefing error:", e)
